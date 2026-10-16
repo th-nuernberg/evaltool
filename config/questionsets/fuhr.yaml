@@ -1,0 +1,179 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Fuhr/Lehrveranstaltung — übernommen aus dem Moodle-Feedback-Import
+# (fuhr-moodle-feedback_8593.xml, Thomas Fuhr).
+#
+# Hinweise zur Übernahme (evaltool kennt nur "likert" und "freeform"):
+#   • Moodle "multichoicerated"/"multichoice" -> likert; die Labels stehen in
+#     Anzeigereihenfolge, der Antwortwert ist der 1-basierte Index.
+#   • ACHTUNG, Skalenrichtung (wie im Original übernommen):
+#       – Die meisten Skalen sind Noten-Skalen: 1 = beste, 5 = schlechteste
+#         Bewertung. Ein NIEDRIGER Mittelwert bedeutet hier also "besser".
+#       – Einige Skalen gehen von -2 bis +2 mit dem Optimum in der MITTE (0);
+#         der Mittelwert ist dort bipolar zu lesen.
+#   • "Studiengang"/"Semester" sind nominale bzw. ordinale Einfachauswahlen; als
+#     likert abgebildet (die Verteilung ist aussagekräftig, der Mittelwert nicht).
+#   • Moodle "textarea" -> freeform.
+#   • Die drei TAP-Fragen werden – wie bei jedem Fragebogen – automatisch
+#     angehängt und sind hier nicht aufgeführt.
+# ─────────────────────────────────────────────────────────────────────────────
+
+id: fuhr
+title: Fuhr/Lehrveranstaltung
+description: Umfassende Lehrveranstaltungsevaluation (Thomas Fuhr), übernommen aus dem Moodle-Feedback.
+
+questions:
+  # ── Studium ─────────────────────────────────────────────────────────────────
+  - id: studiengang
+    type: likert
+    text: "Ich studiere den Bachelorstudiengang"
+    labels: ["Informatik", "Medieninformatik", "Wirtschaftinformatik", "AMP", "CMK", "anderen Bachelorstudiengang"]
+
+  - id: semester
+    type: likert
+    text: "Ich studiere im ...-ten Semester"
+    labels: ["1.", "2.", "3.", "4.", "5.", "6.", "7.", "8.", "9."]
+
+  # ── Studentische Aktivitäten ────────────────────────────────────────────────
+  - id: vorlesung_besuch
+    type: likert
+    text: "Ich habe die Vorlesung ... besucht"
+    labels: ["fast immer", "meistens (75%)", "häufig (50%)", "sporadisch (25%)", "fast nie"]
+
+  - id: uebung_besuch
+    type: likert
+    text: "Ich habe die Übung ... besucht"
+    labels: ["fast immer", "meistens (75%)", "häufig (50%)", "sporadisch (25%)", "fast nie"]
+
+  - id: lv_wiederholung
+    type: likert
+    text: "Ich besuche diese LV zum ...-ten Mal"
+    labels: ["1.-ten Mal", "2.-ten Mal", "3.-ten Mal"]
+
+  - id: arbeitsaufwand
+    type: likert
+    text: "Mein Arbeitsaufwand für die Vor- und Nachbereitung der Lehrveranstaltung (in Stunden, ohne Präsenzzeit in Vorlesungen und Übungen) betrug bisher durchschnittlich pro Woche?"
+    labels: ["<1 Std.", "1-2 Std.", "2-3 Std.", "3-4 Std.", "4-5 Std.", "5-6 Std.", ">6 Std."]
+
+  # ── Ziele der Lehrveranstaltung ─────────────────────────────────────────────
+  - id: ziele_verdeutlicht
+    type: likert
+    text: "Die Ziele der LV wurden zu Anfang u. während der LV verdeutlicht"
+    labels: ["ja", "nein"]
+
+  - id: interesse_anfangs
+    type: likert
+    text: "Mein Interesse an der Thematik dieser LV war anfangs"
+    labels: ["sehr gering", "gering", "indifferent", "hoch", "sehr hoch"]
+
+  - id: interesse_inzwischen
+    type: likert
+    text: "Inzwischen finde ich die Thematik ... interessant"
+    labels: ["gar nicht", "kaum", "einigermaßen", "eher", "sehr"]
+
+  # ── Inhalt der Lehrveranstaltung ────────────────────────────────────────────
+  - id: stoffmenge
+    type: likert
+    text: "Die Stoffmenge wirkt auf mich ..."
+    labels: ["sehr gering", "gering", "genau richtig", "umfangreich", "zu umfangreich"]
+
+  - id: themen_anschaulichkeit
+    type: likert
+    text: "Die Themen finde ich ..."
+    labels: ["sehr abstrakt", "abstrakt", "weder noch", "anschaulich", "sehr anschaulich"]
+
+  - id: niveau
+    type: likert
+    text: "Das inhaltliche Niveau des Stoffs ist ..."
+    labels: ["zu niedrig", "etwas zu niedrig", "genau richtig", "etwas zu hoch", "zu hoch"]
+
+  - id: nutzen_deutlich
+    type: likert
+    text: "Der Nutzen der Inhalte wurde mir ... deutlich"
+    labels: ["sehr", "eher", "zufriedenstellend", "kaum", "gar nicht"]
+
+  # ── Vermittlung der Inhalte ─────────────────────────────────────────────────
+  - id: struktur_vermittlung
+    type: likert
+    text: "Die inhaltliche Struktur des Stoffes wurde ... vermittelt"
+    labels: ["sehr klar", "klar", "zufriedenstellend", "unzureichend", "sehr unzureichend"]
+
+  - id: tempo
+    type: likert
+    text: "Der Stoff wird ... behandelt"
+    labels: ["viel zu langsam", "etwas zu langsam", "in angemessenem Tempo", "etwas zu schnell", "viel zu schnell"]
+
+  - id: verstaendlich
+    type: likert
+    text: "Die Inhalte werden verständlich und nachvollziehbar vermittelt"
+    labels: ["trifft vollständig zu", "trifft zu", "trifft teilweise zu", "trifft nicht zu", "trifft überhaupt nicht zu"]
+
+  - id: fragen_eingehen
+    type: likert
+    text: "Der Dozent geht auf Fragen der Studierenden zur Veranstaltung zeitnah und kompetent ein"
+    labels: ["trifft vollständig zu", "trifft zu", "trifft teilweise zu", "trifft nicht zu", "trifft überhaupt nicht zu"]
+
+  - id: vortragsstil
+    type: likert
+    text: "Der Vortragsstil des Dozenten ist"
+    labels: ["motivierend", "eher motivierend", "zufriedenstellend", "eher langweilig", "langweilig"]
+
+  - id: medien
+    type: likert
+    text: "Die Arbeit des Dozenten mit den genutzten Medien (Tafel/Display/Folien/MS Teams) ist ..."
+    labels: ["übersichtlich", "eher übersichtlich", "zufriedenstellend", "eher verwirrend", "verwirrend"]
+
+  - id: engagement
+    type: likert
+    text: "Der Dozent wirkt ... persönlich engagiert und motiviert"
+    labels: ["sehr hoch", "hoch", "weder noch", "wenig", "sehr wenig"]
+
+  # ── Übungen ─────────────────────────────────────────────────────────────────
+  - id: uebung_erklaerung
+    type: likert
+    text: "Der Dozent erklärt die Übungsaufgaben ... verständlich"
+    labels: ["sehr", "gut", "zufriedenstellend", "schlecht", "sehr schlecht"]
+
+  - id: uebung_umfang
+    type: likert
+    text: "Der Umfang der Übungsaufgaben ist"
+    labels: ["zu wenig", "etwas zu wenig", "genau richtig", "etwas zu viel", "zu viel"]
+
+  - id: uebung_eignung
+    type: likert
+    text: "Die Übungsaufgaben sind .. geeignet den Stoff zu erarbeiten"
+    labels: ["sehr gut", "gut", "zufriedenstellend", "kaum", "gar nicht"]
+
+  # ── Materialien / Selbststudium ─────────────────────────────────────────────
+  - id: materialien
+    type: likert
+    text: "Die selbständige Erarbeitung der Veranstaltungsinhalte wird durch die bereitgestellten bzw. empfohlenen Materialien (Folien, Lösungsskizzen, Videos, Literatur, etc.) ... unterstützt."
+    labels: ["sehr gut", "gut", "zufriedenstellend", "kaum", "gar nicht"]
+
+  - id: tutorium_besuch
+    type: likert
+    text: "Ich habe das studentische Tutorium ... besucht"
+    labels: ["fast immer", "meistens (75%)", "häufig (50%)", "sporadisch (25%)", "fast nie"]
+
+  # ── Zusammenfassende Beurteilung ────────────────────────────────────────────
+  - id: lernerfolg
+    type: likert
+    text: "Aktuell schätze ich meinen Lernerfolg ... ein"
+    labels: ["hoch", "eher hoch", "zufriedenstellend", "eher gering", "gering"]
+
+  - id: schulnote
+    type: likert
+    text: "Ich würde der Veranstaltung insgesamt folgende Schulnote geben"
+    labels: ["sehr gut", "gut", "befriedigend", "ausreichend", "nicht ausreichend"]
+
+  # ── Freitext ────────────────────────────────────────────────────────────────
+  - id: besonders_gut
+    type: freeform
+    text: "Was finden Sie besonders gut?"
+
+  - id: besonders_verbesserungswuerdig
+    type: freeform
+    text: "Was finden Sie besonders verbesserungswürdig?"
+
+  - id: weitere_anregungen
+    type: freeform
+    text: "Weitere Anregungen und Bemerkungen zur Lehrveranstaltung:"

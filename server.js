@@ -141,6 +141,8 @@ router.get('/api/meta', (req, res) => {
       title: s.title,
       description: s.description,
     })),
+    // Which set the dashboard dropdown pre-selects (a set with `default: true`).
+    defaultQuestionSetId: ([...QUESTION_SETS.values()].find((s) => s.isDefault) || {}).id || null,
     // Default system prompts so the dashboard can show (and let the lecturer
     // edit) the prompt next to each AI summary. These are didactic defaults,
     // not secrets (they also live in config/prompts.yaml).

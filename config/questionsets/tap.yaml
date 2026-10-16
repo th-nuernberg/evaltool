@@ -1,0 +1,15 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Nur TAP-Fragen — die schlankste Vorlage und die Standardauswahl.
+#
+# Die drei TAP-Kernfragen werden – wie bei jedem Fragebogen – automatisch
+# angehängt. Da hier KEINE weiteren Fragen konfiguriert sind (questions: []),
+# besteht dieser Fragebogen ausschließlich aus den drei TAP-Fragen.
+# `default: true` macht ihn zur Vorauswahl im Dashboard.
+# ─────────────────────────────────────────────────────────────────────────────
+
+id: tap
+title: Nur TAP-Fragen
+description: Die drei TAP-Kernfragen – ohne zusätzliche Likert-Fragen.
+default: true
+
+questions: []

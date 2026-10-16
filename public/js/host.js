@@ -69,6 +69,8 @@
       opt.dataset.desc = qs.description || '';
       sel.appendChild(opt);
     });
+    // Pre-select the configured default set (falls back to the first option).
+    if (meta.defaultQuestionSetId) sel.value = meta.defaultQuestionSetId;
     const updateDesc = () => {
       const o = sel.options[sel.selectedIndex];
       $('set-desc').textContent = o ? o.dataset.desc || '' : '';
