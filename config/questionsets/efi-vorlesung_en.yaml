@@ -1,0 +1,65 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# English translation of EFI/Vorlesung (efi-vorlesung.yaml).
+# 5-point scales with only the endpoints named (1 … 5); `lang: en` -> English TAP.
+# ─────────────────────────────────────────────────────────────────────────────
+
+id: efi-vorlesung_en
+title: EFI/Vorlesung (EN)
+lang: en
+description: "Evaluation of the lecture (imported from the Moodle feedback)."
+
+questions:
+  - id: stoffmenge
+    type: likert
+    text: "Amount of material"
+    labels: ["too little (1)", "(2)", "(3)", "(4)", "too much (5)"]
+
+  - id: roter_faden
+    type: likert
+    text: "Common thread"
+    labels: ["not discernible (1)", "(2)", "(3)", "(4)", "clearly visible (5)"]
+
+  - id: unterlagen
+    type: likert
+    text: "Written materials"
+    labels: ["superfluous (1)", "(2)", "(3)", "(4)", "helpful (5)"]
+
+  - id: niveau
+    type: likert
+    text: "Level of the course"
+    labels: ["too low (1)", "(2)", "(3)", "(4)", "too high (5)"]
+
+  - id: tafelarbeit
+    type: likert
+    text: "Blackboard work / slides"
+    labels: ["confusing (1)", "(2)", "(3)", "(4)", "clear (5)"]
+
+  - id: vortragsstil
+    type: likert
+    text: "Presentation style"
+    labels: ["boring (1)", "(2)", "(3)", "(4)", "motivating (5)"]
+
+  - id: diskussionsbereitschaft
+    type: likert
+    text: "Willingness to discuss"
+    labels: ["poor (1)", "(2)", "(3)", "(4)", "pronounced (5)"]
+
+  - id: dozent_fachlich
+    type: likert
+    text: "The instructor was professionally"
+    labels: ["not competent (1)", "(2)", "(3)", "(4)", "very competent (5)"]
+
+  - id: praxisbezug
+    type: likert
+    text: "Practical relevance of the material"
+    labels: ["none (1)", "(2)", "(3)", "(4)", "pronounced (5)"]
+
+  - id: uebungsbeispiele_menge
+    type: likert
+    text: "Practice examples (quantity)"
+    labels: ["too few (1)", "(2)", "(3)", "(4)", "too many (5)"]
+
+  - id: uebungsbeispiele_inhalt
+    type: likert
+    text: "Practice examples (content)"
+    labels: ["unsuitable (1)", "(2)", "(3)", "(4)", "in-depth (5)"]

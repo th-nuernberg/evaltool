@@ -1,0 +1,12 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# English translation of the TAP-only template (tap.yaml).
+# No configured questions -> consists solely of the three (English) TAP questions.
+# The German `tap` set remains the dashboard default; this is just the EN variant.
+# ─────────────────────────────────────────────────────────────────────────────
+
+id: tap_en
+title: Nur TAP-Fragen (EN)
+lang: en
+description: "The three core TAP questions — without any additional Likert questions."
+
+questions: []

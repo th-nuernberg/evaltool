@@ -1,0 +1,171 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# English translation of Fuhr/Lehrveranstaltung (fuhr.yaml).
+#
+# Scale direction preserved from the original (same as the German set):
+#   • Most scales are grade scales: 1 = best, 5 = worst (a LOW mean = "better").
+#   • A few run from the low end to the high end with the optimum in the MIDDLE;
+#     read those means bipolarly.
+# `lang: en` makes the auto-appended TAP questions English too.
+# ─────────────────────────────────────────────────────────────────────────────
+
+id: fuhr_en
+title: Fuhr/Lehrveranstaltung (EN)
+lang: en
+description: "Comprehensive course evaluation (Thomas Fuhr), imported from the Moodle feedback."
+
+questions:
+  # ── Studies ─────────────────────────────────────────────────────────────────
+  - id: studiengang
+    type: likert
+    text: "I am studying for the bachelor's degree in"
+    labels: ["Computer Science", "Media Informatics", "Business Informatics", "AMP", "CMK", "another bachelor's program"]
+
+  - id: semester
+    type: likert
+    text: "I am in my ...th semester"
+    labels: ["1.", "2.", "3.", "4.", "5.", "6.", "7.", "8.", "9."]
+
+  # ── Student activities ──────────────────────────────────────────────────────
+  - id: vorlesung_besuch
+    type: likert
+    text: "I attended the lecture ..."
+    labels: ["almost always", "usually (75%)", "often (50%)", "sporadically (25%)", "almost never"]
+
+  - id: uebung_besuch
+    type: likert
+    text: "I attended the exercise sessions ..."
+    labels: ["almost always", "usually (75%)", "often (50%)", "sporadically (25%)", "almost never"]
+
+  - id: lv_wiederholung
+    type: likert
+    text: "I am taking this course for the ...th time"
+    labels: ["1st time", "2nd time", "3rd time"]
+
+  - id: arbeitsaufwand
+    type: likert
+    text: "My workload for preparing and following up on the course (in hours, excluding attendance time in lectures and exercises) has so far averaged per week?"
+    labels: ["<1 hr", "1-2 hrs", "2-3 hrs", "3-4 hrs", "4-5 hrs", "5-6 hrs", ">6 hrs"]
+
+  # ── Course objectives ───────────────────────────────────────────────────────
+  - id: ziele_verdeutlicht
+    type: likert
+    text: "The course objectives were made clear at the start and during the course"
+    labels: ["yes", "no"]
+
+  - id: interesse_anfangs
+    type: likert
+    text: "My interest in the topic of this course was initially"
+    labels: ["very low", "low", "indifferent", "high", "very high"]
+
+  - id: interesse_inzwischen
+    type: likert
+    text: "By now I find the topic ... interesting"
+    labels: ["not at all", "hardly", "somewhat", "rather", "very"]
+
+  # ── Course content ──────────────────────────────────────────────────────────
+  - id: stoffmenge
+    type: likert
+    text: "The amount of material seems to me ..."
+    labels: ["very small", "small", "just right", "extensive", "too extensive"]
+
+  - id: themen_anschaulichkeit
+    type: likert
+    text: "I find the topics ..."
+    labels: ["very abstract", "abstract", "neither", "concrete", "very concrete"]
+
+  - id: niveau
+    type: likert
+    text: "The level of the material is ..."
+    labels: ["too low", "somewhat too low", "just right", "somewhat too high", "too high"]
+
+  - id: nutzen_deutlich
+    type: likert
+    text: "The usefulness of the content became ... clear to me"
+    labels: ["very", "rather", "satisfactorily", "hardly", "not at all"]
+
+  # ── Delivery of the content ─────────────────────────────────────────────────
+  - id: struktur_vermittlung
+    type: likert
+    text: "The structure of the material was conveyed ..."
+    labels: ["very clearly", "clearly", "satisfactorily", "inadequately", "very inadequately"]
+
+  - id: tempo
+    type: likert
+    text: "The material is covered ..."
+    labels: ["far too slowly", "somewhat too slowly", "at an appropriate pace", "somewhat too fast", "far too fast"]
+
+  - id: verstaendlich
+    type: likert
+    text: "The content is conveyed understandably and comprehensibly"
+    labels: ["strongly agree", "agree", "partly agree", "disagree", "strongly disagree"]
+
+  - id: fragen_eingehen
+    type: likert
+    text: "The instructor responds to students' questions about the course promptly and competently"
+    labels: ["strongly agree", "agree", "partly agree", "disagree", "strongly disagree"]
+
+  - id: vortragsstil
+    type: likert
+    text: "The instructor's presentation style is"
+    labels: ["motivating", "rather motivating", "satisfactory", "rather boring", "boring"]
+
+  - id: medien
+    type: likert
+    text: "The instructor's use of the media employed (blackboard/display/slides/MS Teams) is ..."
+    labels: ["clear", "rather clear", "satisfactory", "rather confusing", "confusing"]
+
+  - id: engagement
+    type: likert
+    text: "The instructor appears ... personally committed and motivated"
+    labels: ["very high", "high", "neither", "low", "very low"]
+
+  # ── Exercises ───────────────────────────────────────────────────────────────
+  - id: uebung_erklaerung
+    type: likert
+    text: "The instructor explains the exercises ... understandably"
+    labels: ["very", "well", "satisfactorily", "poorly", "very poorly"]
+
+  - id: uebung_umfang
+    type: likert
+    text: "The amount of exercises is"
+    labels: ["too little", "somewhat too little", "just right", "somewhat too much", "too much"]
+
+  - id: uebung_eignung
+    type: likert
+    text: "The exercises are .. suitable for working through the material"
+    labels: ["very good", "good", "satisfactory", "hardly", "not at all"]
+
+  # ── Materials / self-study ──────────────────────────────────────────────────
+  - id: materialien
+    type: likert
+    text: "Independent study of the course content is ... supported by the provided or recommended materials (slides, solution sketches, videos, literature, etc.)."
+    labels: ["very well", "well", "satisfactorily", "hardly", "not at all"]
+
+  - id: tutorium_besuch
+    type: likert
+    text: "I attended the student tutorial ..."
+    labels: ["almost always", "usually (75%)", "often (50%)", "sporadically (25%)", "almost never"]
+
+  # ── Summary assessment ──────────────────────────────────────────────────────
+  - id: lernerfolg
+    type: likert
+    text: "Currently I assess my learning success as ..."
+    labels: ["high", "rather high", "satisfactory", "rather low", "low"]
+
+  - id: schulnote
+    type: likert
+    text: "Overall, I would give the course the following grade"
+    labels: ["very good", "good", "satisfactory", "sufficient", "insufficient"]
+
+  # ── Free text ───────────────────────────────────────────────────────────────
+  - id: besonders_gut
+    type: freeform
+    text: "What do you find particularly good?"
+
+  - id: besonders_verbesserungswuerdig
+    type: freeform
+    text: "What do you find particularly in need of improvement?"
+
+  - id: weitere_anregungen
+    type: freeform
+    text: "Further suggestions and comments about the course:"

@@ -1,0 +1,45 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# English translation of EFI/Praktikum (efi-praktikum.yaml).
+# 5-point scales with only the endpoints named (1 … 5); `lang: en` -> English TAP.
+# ─────────────────────────────────────────────────────────────────────────────
+
+id: efi-praktikum_en
+title: EFI/Praktikum (EN)
+lang: en
+description: "Evaluation of the practical course (imported from the Moodle feedback)."
+
+questions:
+  - id: praktikumsunterlagen
+    type: likert
+    text: "Lab materials"
+    labels: ["useless (1)", "(2)", "(3)", "(4)", "very informative (5)"]
+
+  - id: geraeteausstattung
+    type: likert
+    text: "Equipment"
+    labels: ["outdated (1)", "(2)", "(3)", "(4)", "up to date (5)"]
+
+  - id: betreuung
+    type: likert
+    text: "Supervision"
+    labels: ["merely present (1)", "(2)", "(3)", "(4)", "intensive (5)"]
+
+  - id: zeitvorgabe
+    type: likert
+    text: "Time allotted for the task / project"
+    labels: ["far too little (1)", "(2)", "(3)", "(4)", "appropriate (5)"]
+
+  - id: inhaltliche_abstimmung
+    type: likert
+    text: "Alignment of content with the courses"
+    labels: ["vague (1)", "(2)", "(3)", "(4)", "very good (5)"]
+
+  - id: zeitliche_lage
+    type: likert
+    text: "Timing of the practical relative to the course"
+    labels: ["unsuitable (1)", "(2)", "(3)", "(4)", "well coordinated (5)"]
+
+  - id: verdeutlichung_lerninhalte
+    type: likert
+    text: "Did the practical clarify course content for you?"
+    labels: ["little (1)", "(2)", "(3)", "(4)", "considerably (5)"]

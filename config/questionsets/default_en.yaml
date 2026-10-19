@@ -1,0 +1,49 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# English translation of the standard questionnaire (default.yaml).
+# `lang: en` makes the auto-appended TAP questions English too.
+# ─────────────────────────────────────────────────────────────────────────────
+
+id: default_en
+title: Standard-Fragebogen (EN)
+lang: en
+description: "General course evaluation followed by the TAP questions."
+
+questions:
+  - id: inhalte_relevanz
+    type: likert
+    text: "The course content is relevant and comprehensible to me."
+    labels: ["strongly disagree", "somewhat disagree", "neither agree nor disagree", "somewhat agree", "strongly agree"]
+
+  - id: struktur
+    type: likert
+    text: "The course is clearly and comprehensibly structured."
+    labels: ["strongly disagree", "somewhat disagree", "neither agree nor disagree", "somewhat agree", "strongly agree"]
+
+  - id: darbietung
+    type: likert
+    text: "The content is presented in an understandable and engaging way."
+    labels: ["strongly disagree", "somewhat disagree", "neither agree nor disagree", "somewhat agree", "strongly agree"]
+
+  - id: tempo
+    type: likert
+    text: "The pace of the course is appropriate for me."
+    labels: ["too fast", "somewhat too fast", "appropriate", "somewhat too slow", "too slow"]
+
+  - id: workload
+    type: likert
+    text: "The workload for this course is appropriate."
+    labels: ["too much", "somewhat too much", "appropriate", "too little", "far too little"]
+
+  - id: material
+    type: likert
+    text: "The materials provided support my learning."
+    labels: ["strongly disagree", "somewhat disagree", "neither agree nor disagree", "somewhat agree", "strongly agree"]
+
+  - id: gesamt
+    type: likert
+    text: "Overall, I am satisfied with the course."
+    labels: ["strongly disagree", "somewhat disagree", "neither agree nor disagree", "somewhat agree", "strongly agree"]
+
+  - id: kommentar
+    type: freeform
+    text: "Do you have any further comments about the course overall? (optional)"
