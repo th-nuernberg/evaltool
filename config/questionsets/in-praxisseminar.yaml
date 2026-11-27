@@ -6,11 +6,12 @@
 #     Anzeigereihenfolge; der Antwortwert ist der 1-basierte Index (höher = weiter
 #     rechts auf der ursprünglichen Skala).
 #   • Moodle "textarea" -> freeform.
-#   • "Studiengang" (A1) ist eine nominale Einfachauswahl; als likert abgebildet,
-#     damit die Auswahl funktioniert — die Verteilung ist aussagekräftig,
-#     Mittelwert/Median hier nicht.
-#   • "Arbeitsaufwand" (A3) war im Original ein Zahlenfeld (0–10 Std.). Da es
-#     keinen Zahlentyp gibt, als Freitext übernommen (Stundenzahl eintragen).
+#   • "Studiengang" ist eine nominale Einfachauswahl (als likert abgebildet; nur
+#     die Verteilung ist aussagekräftig) und darf – wie jede Frage – offen bleiben.
+#   • "Arbeitsaufwand" war im Original ein Zahlenfeld (0–10 Std.). Da es keinen
+#     Zahlentyp gibt, als Freitext übernommen (Stundenzahl eintragen).
+#   • "Anzahl Referate" und "Niveau" nutzen eine 3-stufige Skala (zu wenig/passend/
+#     zu viel bzw. zu niedrig/passend/zu hoch); Details im anschließenden Freitext.
 #   • Die drei TAP-Fragen werden – wie bei jedem Fragebogen – automatisch
 #     angehängt und sind hier nicht aufgeführt.
 # ─────────────────────────────────────────────────────────────────────────────
@@ -35,15 +36,17 @@ questions:
     text: "Wie groß war Ihr durchschnittlicher wöchentlicher Arbeitsaufwand zu Hause für die Vor- und Nachbereitung der Lehrveranstaltung (in Stunden, ohne Präsenzzeit in Vorlesungen und Übungen)?"
 
   # ── Durchführung des Seminars ───────────────────────────────────────────────
-  - id: referate_anzahl
+  - id: referate_passend
     type: likert
-    text: Anzahl Referate pro Session
+    text: War die Anzahl der Referate pro Session passend?
     labels:
       - zu wenig
-      - etwas zu wenig
-      - genau richtig
-      - etwas zu viel
+      - passend
       - zu viel
+
+  - id: referate_kommentar
+    type: freeform
+    text: "Wenn nicht passend:"
 
   - id: firmen_themen
     type: likert
@@ -65,15 +68,17 @@ questions:
       - eher hilfreich
       - hilfreich
 
-  - id: niveau
+  - id: niveau_passend
     type: likert
-    text: inhaltliches Niveau
+    text: War das inhaltliche Niveau passend?
     labels:
       - zu niedrig
-      - etwas zu niedrig
-      - genau richtig
-      - etwas zu hoch
+      - passend
       - zu hoch
+
+  - id: niveau_kommentar
+    type: freeform
+    text: "Wenn nicht passend:"
 
   # ── Darbietung des Lehrstoffes ──────────────────────────────────────────────
   - id: moderation

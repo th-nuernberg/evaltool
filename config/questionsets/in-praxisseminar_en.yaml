@@ -18,10 +18,14 @@ questions:
     type: freeform
     text: "How large was your average weekly workload at home for preparing and following up on the course (in hours, excluding attendance time in lectures and exercises)?"
 
-  - id: referate_anzahl
+  - id: referate_passend
     type: likert
-    text: "Number of presentations per session"
-    labels: ["too few", "somewhat too few", "just right", "somewhat too many", "too many"]
+    text: "Was the number of presentations per session appropriate?"
+    labels: ["too few", "appropriate", "too many"]
+
+  - id: referate_kommentar
+    type: freeform
+    text: "If not appropriate:"
 
   - id: firmen_themen
     type: likert
@@ -33,10 +37,14 @@ questions:
     text: "Content in Moodle"
     labels: ["superfluous", "rather superfluous", "neither", "rather helpful", "helpful"]
 
-  - id: niveau
+  - id: niveau_passend
     type: likert
-    text: "Level of content"
-    labels: ["too low", "somewhat too low", "just right", "somewhat too high", "too high"]
+    text: "Was the level of content appropriate?"
+    labels: ["too low", "appropriate", "too high"]
+
+  - id: niveau_kommentar
+    type: freeform
+    text: "If not appropriate:"
 
   - id: moderation
     type: likert
