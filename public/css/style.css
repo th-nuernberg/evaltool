@@ -159,6 +159,9 @@ button.danger:hover { background: #8f1d17; }
 .bar-track { background: #eef2f6; border-radius: 6px; overflow: hidden; height: 1.25rem; }
 .bar-fill { background: var(--brand); height: 100%; border-radius: 6px; min-width: 2px; }
 .bar-row .bcount { font-size: 0.8rem; color: var(--ink); }
+/* JAR (just-about-right) scales: highlight the optimal middle category. */
+.bar-row.optimum .blabel { color: #16794f; font-weight: 600; }
+.bar-row.optimum .bar-fill { background: #1f9d6b; }
 @media (max-width: 560px) { .bar-row { grid-template-columns: 6.5rem 1fr 2.6rem; } }
 
 /* ── LLM output boxes ──────────────────────────────────────────────────────── */

@@ -24,15 +24,26 @@ questions:
     text: "The content is presented in an understandable and engaging way."
     labels: ["strongly disagree", "somewhat disagree", "neither agree nor disagree", "somewhat agree", "strongly agree"]
 
+  # Just-about-right items (bipolar; MIDDLE = optimal, not "higher = better").
   - id: tempo
     type: likert
+    jar: true
     text: "The pace of the course is appropriate for me."
-    labels: ["too fast", "somewhat too fast", "appropriate", "somewhat too slow", "too slow"]
+    labels: ["far too slow", "somewhat too slow", "just right", "somewhat too fast", "far too fast"]
+
+  - id: tempo_kommentar
+    type: freeform
+    text: "Any comments on the pace? (optional)"
 
   - id: workload
     type: likert
+    jar: true
     text: "The workload for this course is appropriate."
-    labels: ["too much", "somewhat too much", "appropriate", "too little", "far too little"]
+    labels: ["far too little", "somewhat too little", "just right", "somewhat too much", "far too much"]
+
+  - id: workload_kommentar
+    type: freeform
+    text: "Any comments on the workload? (optional)"
 
   - id: material
     type: likert

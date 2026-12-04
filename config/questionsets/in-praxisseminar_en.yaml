@@ -20,6 +20,7 @@ questions:
 
   - id: referate_passend
     type: likert
+    jar: true
     text: "Was the number of presentations per session appropriate?"
     labels: ["too few", "appropriate", "too many"]
 
@@ -39,6 +40,7 @@ questions:
 
   - id: niveau_passend
     type: likert
+    jar: true
     text: "Was the level of content appropriate?"
     labels: ["too low", "appropriate", "too high"]
 

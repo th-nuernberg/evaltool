@@ -327,7 +327,15 @@
     current.questions.filter((q) => q.type === 'likert').forEach((q) => {
       const s = window.Charts.likertStats(q, current.responses);
       const dist = q.labels.map((l, i) => `${l}=${s.counts[i]}`).join(', ');
-      lines.push(`- ${q.text}: Mittelwert ${window.Charts.fmt(s.mean)} (n=${s.n}); Verteilung: ${dist}`);
+      if (q.jar) {
+        // JAR scale: the mean is not meaningful (middle = optimum). Report the
+        // share at the optimum and tell the model how to read it.
+        lines.push(`- ${q.text} [JAR-Skala, mittlere Kategorie = optimal, nicht „höher = besser"]: ` +
+          `im Optimum ${window.Charts.pct(s.optimumShare, s.n)}, darunter ${window.Charts.pct(s.belowShare, s.n)}, ` +
+          `darüber ${window.Charts.pct(s.aboveShare, s.n)} (n=${s.n}); Verteilung: ${dist}`);
+      } else {
+        lines.push(`- ${q.text}: Mittelwert ${window.Charts.fmt(s.mean)} (n=${s.n}); Verteilung: ${dist}`);
+      }
     });
     lines.push('', '# Freitextantworten');
     current.questions.filter((q) => q.type === 'freeform').forEach((q) => {

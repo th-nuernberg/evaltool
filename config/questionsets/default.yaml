@@ -8,6 +8,9 @@
 #   questions:   Liste von Fragen, jede mit eindeutiger "id" und "text"
 #     - type: likert    -> "labels" (Liste, min. 2) ODER "scale" (Ganzzahl >= 2)
 #                          Der Wert einer Antwort ist ihr 1-basierter Index.
+#                          Optional "jar: true" (ungerade Labelzahl): Just-about-
+#                          right-Skala – die MITTLERE Kategorie ist das Optimum
+#                          (nicht neutral); Auswertung über die Nähe zur Mitte.
 #     - type: freeform  -> Freitext-Antwort
 #
 # Die drei TAP-Fragen werden automatisch nach diesen Fragen angehängt und
@@ -51,25 +54,38 @@ questions:
       - trifft eher zu
       - trifft voll zu
 
+  # ── Just-about-right-Items (bipolar; MITTE = optimal, nicht „höher = besser") ─
   - id: tempo
     type: likert
+    jar: true
     text: Das Tempo der Lehrveranstaltung ist für mich angemessen.
     labels:
-      - zu schnell
-      - teilweise zu schnell
-      - angemessen
-      - teilweise zu langsam
-      - zu langsam
+      - viel zu langsam
+      - etwas zu langsam
+      - genau richtig
+      - etwas zu schnell
+      - viel zu schnell
+
+  - id: tempo_kommentar
+    type: freeform
+    text: Möchten Sie etwas zum Tempo anmerken? (optional)
 
   - id: workload
     type: likert
+    jar: true
     text: Der Arbeitsaufwand für diese Lehrveranstaltung ist angemessen.
     labels:
-      - zu viel
-      - etwas viel
-      - angemessen
-      - zu wenig
       - viel zu wenig
+      - etwas zu wenig
+      - genau richtig
+      - etwas zu viel
+      - viel zu viel
+
+  - id: workload_kommentar
+    type: freeform
+    text: Möchten Sie etwas zum Arbeitsaufwand anmerken? (optional)
+
+  # ── Likert-Items (Fortsetzung) ──────────────────────────────────────────────
 
   - id: material
     type: likert

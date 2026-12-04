@@ -90,19 +90,45 @@ window.Report = (function () {
   function likertTableRows(session) {
     const likerts = (session.questions || []).filter((q) => q.type === 'likert');
     if (!likerts.length) return '';
-    const rows = likerts.map((q) => {
-      const s = window.Charts.likertStats(q, session.responses || []);
-      return `<tr><td>${esc(q.text)}</td><td class="num">${s.n}</td>` +
-        `<td class="num">${window.Charts.fmt(s.mean)}</td>` +
-        `<td class="num">${window.Charts.fmt(s.median)}</td></tr>`;
-    }).join('');
-    return `
-      <h2>Anhang A — Überblick Likert-Skalen</h2>
-      <table class="lk">
-        <thead><tr><th>Frage</th><th class="num">n</th><th class="num">Mittelwert</th><th class="num">Median</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-      <p class="hint">Skala jeweils 1 (niedrigste Zustimmung) bis Maximum; höhere Werte = mehr Zustimmung.</p>`;
+    const responses = session.responses || [];
+    const plain = likerts.filter((q) => !q.jar);
+    const jar = likerts.filter((q) => q.jar);
+    let body = '';
+
+    if (plain.length) {
+      const rows = plain.map((q) => {
+        const s = window.Charts.likertStats(q, responses);
+        return `<tr><td>${esc(q.text)}</td><td class="num">${s.n}</td>` +
+          `<td class="num">${window.Charts.fmt(s.mean)}</td>` +
+          `<td class="num">${window.Charts.fmt(s.median)}</td></tr>`;
+      }).join('');
+      body += `
+        <h3>Likert-Skalen</h3>
+        <table class="lk">
+          <thead><tr><th>Frage</th><th class="num">n</th><th class="num">Mittelwert</th><th class="num">Median</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <p class="hint">Skala jeweils 1 (niedrigste Zustimmung) bis Maximum; höhere Werte = mehr Zustimmung.</p>`;
+    }
+
+    if (jar.length) {
+      const rows = jar.map((q) => {
+        const s = window.Charts.likertStats(q, responses);
+        return `<tr><td>${esc(q.text)}</td><td class="num">${s.n}</td>` +
+          `<td class="num">${window.Charts.pct(s.optimumShare, s.n)}</td>` +
+          `<td class="num">${window.Charts.pct(s.belowShare, s.n)}</td>` +
+          `<td class="num">${window.Charts.pct(s.aboveShare, s.n)}</td></tr>`;
+      }).join('');
+      body += `
+        <h3>Just-about-right-Skalen (Mittelkategorie = optimal)</h3>
+        <table class="lk">
+          <thead><tr><th>Frage</th><th class="num">n</th><th class="num">im Optimum</th><th class="num">darunter</th><th class="num">darüber</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <p class="hint">Bipolare, ordinalskalierte Bewertung mit optimaler Mittelkategorie (in Anlehnung an die Just-about-right-Skala, JAR): die mittlere Antwort ist das Optimum; „darunter"/„darüber" bezeichnen Abweichungen nach unten bzw. oben. Ein Mittelwert ist hier nicht sinnvoll interpretierbar.</p>`;
+    }
+
+    return `<h2>Anhang A — Überblick Skalen</h2>${body}`;
   }
 
   // An analysis entry is { prompt, result }; include only successful summaries.

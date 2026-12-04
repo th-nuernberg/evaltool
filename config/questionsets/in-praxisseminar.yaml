@@ -10,8 +10,10 @@
 #     die Verteilung ist aussagekräftig) und darf – wie jede Frage – offen bleiben.
 #   • "Arbeitsaufwand" war im Original ein Zahlenfeld (0–10 Std.). Da es keinen
 #     Zahlentyp gibt, als Freitext übernommen (Stundenzahl eintragen).
-#   • "Anzahl Referate" und "Niveau" nutzen eine 3-stufige Skala (zu wenig/passend/
-#     zu viel bzw. zu niedrig/passend/zu hoch); Details im anschließenden Freitext.
+#   • "Anzahl Referate" und "Niveau" nutzen eine 3-stufige Just-about-right-Skala
+#     (zu wenig/passend/zu viel bzw. zu niedrig/passend/zu hoch): die MITTLERE
+#     Kategorie ist das Optimum (jar: true), nicht „höher = besser". Details im
+#     anschließenden (optionalen) Freitext.
 #   • Die drei TAP-Fragen werden – wie bei jedem Fragebogen – automatisch
 #     angehängt und sind hier nicht aufgeführt.
 # ─────────────────────────────────────────────────────────────────────────────
@@ -38,6 +40,7 @@ questions:
   # ── Durchführung des Seminars ───────────────────────────────────────────────
   - id: referate_passend
     type: likert
+    jar: true
     text: War die Anzahl der Referate pro Session passend?
     labels:
       - zu wenig
@@ -70,6 +73,7 @@ questions:
 
   - id: niveau_passend
     type: likert
+    jar: true
     text: War das inhaltliche Niveau passend?
     labels:
       - zu niedrig
