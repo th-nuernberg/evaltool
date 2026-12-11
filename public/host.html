@@ -29,20 +29,6 @@
 
     <!-- ── View: Setup ───────────────────────────────────────────────────── -->
     <section id="view-setup">
-      <!-- Host-key gate: shown when the instance is protected and not yet unlocked. -->
-      <div class="card hidden" id="hostkey-gate">
-        <h1>Zugangsschlüssel erforderlich</h1>
-        <p class="small muted">Diese Instanz ist geschützt. Bitte geben Sie den Zugangsschlüssel ein,
-          um Evaluationen anzulegen und auszuwerten.</p>
-        <label for="f-hostkey">Zugangsschlüssel <span class="req">*</span></label>
-        <input type="password" id="f-hostkey" placeholder="Zugangsschlüssel der Instanz"
-          autocomplete="current-password" />
-        <div id="hostkey-error" class="notice warn hidden" style="margin-top:1rem"></div>
-        <div class="btn-row">
-          <button type="button" id="unlock-btn">Bestätigen</button>
-        </div>
-      </div>
-
       <div id="setup-content">
         <div class="card" id="resume-card" style="display:none">
           <h2>Vorhandene Evaluationen</h2>
@@ -184,6 +170,24 @@
         </div>
       </div>
     </section>
+    <!-- Host-key modal: requested only when an AI summary is actually generated. -->
+    <div class="modal-overlay hidden" id="hostkey-modal" role="dialog" aria-modal="true"
+      aria-labelledby="hostkey-modal-title">
+      <div class="card modal-card">
+        <h2 id="hostkey-modal-title">Zugangsschlüssel für KI-Funktionen</h2>
+        <p class="small muted">Die KI-gestützte Auswertung ist durch den Zugangsschlüssel der Instanz
+          geschützt. Bitte geben Sie ihn ein, um KI-Zusammenfassungen zu erzeugen. Die übrige Auswertung
+          (Likert-Diagramme, Freitext-Antworten, Bericht) funktioniert ohne Schlüssel.</p>
+        <label for="f-hostkey">Zugangsschlüssel <span class="req">*</span></label>
+        <input type="password" id="f-hostkey" placeholder="Zugangsschlüssel der Instanz"
+          autocomplete="current-password" />
+        <div id="hostkey-error" class="notice warn hidden" style="margin-top:1rem"></div>
+        <div class="btn-row">
+          <button type="button" id="unlock-btn">Freischalten</button>
+          <button type="button" class="secondary" id="unlock-cancel">Abbrechen</button>
+        </div>
+      </div>
+    </div>
   </main>
 
   <footer class="app">evaltool · Antworten verbleiben lokal in Ihrem Browser · <a href="/privacy">Datenschutz</a></footer>

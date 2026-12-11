@@ -131,6 +131,14 @@ button.danger:hover { background: #8f1d17; }
 
 .hidden { display: none !important; }
 
+/* ── Modal overlay (instance-key prompt for AI functions) ──────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center; padding: 1rem;
+  background: rgba(20, 35, 50, 0.45);
+}
+.modal-card { width: 100%; max-width: 440px; margin: 0; }
+
 /* ── Likert survey (student) ───────────────────────────────────────────────── */
 .question { margin: 1.1rem 0; padding-bottom: 1.1rem; border-bottom: 1px solid var(--line); }
 .question:last-child { border-bottom: none; }

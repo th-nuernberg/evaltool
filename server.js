@@ -62,9 +62,15 @@ function newSessionId() {
   return id;
 }
 
-function hostKeyOk(provided) {
-  if (!HOST_KEY) return true; // open instance (dev)
-  return typeof provided === 'string' && provided === HOST_KEY;
+// The instance key travels as a bearer token: `Authorization: Bearer <key>`.
+// It is required only on AI-related calls (the LLM proxy and verify-key).
+function bearerToken(req) {
+  const m = /^Bearer\s+(.+)$/i.exec((req.get('authorization') || '').trim());
+  return m ? m[1].trim() : '';
+}
+function hostKeyOk(req) {
+  if (!HOST_KEY) return true; // open instance (dev) — no key configured
+  return bearerToken(req) === HOST_KEY;
 }
 
 function sessionHasHost(s) {
@@ -150,18 +156,18 @@ router.get('/api/meta', (req, res) => {
   });
 });
 
-// Validate a host key without side effects — lets the dashboard "unlock" up
-// front and give immediate feedback before a poll is created (R1).
+// Validate a host key without side effects — lets the dashboard "unlock" the
+// AI features and give immediate feedback before an LLM call is made.
 router.post('/api/verify-key', (req, res) => {
-  res.json({ valid: hostKeyOk((req.body || {}).hostKey) });
+  res.json({ valid: hostKeyOk(req) });
 });
 
-// Create a poll session. Guarded by HOST_KEY when configured (R1 anti-abuse).
+// Create a poll session. NOT gated by HOST_KEY — creating and running a poll
+// (and the whole Likert/freeform/report workflow) is open to anyone who can
+// reach the dashboard. HOST_KEY now guards only the AI summaries (see the LLM
+// proxy below).
 router.post('/api/session', (req, res) => {
-  const { title, term, questionSetId, hostKey } = req.body || {};
-  if (!hostKeyOk(hostKey)) {
-    return res.status(403).json({ error: 'Ungültiger oder fehlender Zugangsschlüssel.' });
-  }
+  const { title, term, questionSetId } = req.body || {};
   if (!title || typeof title !== 'string' || !title.trim()) {
     return res.status(400).json({ error: 'Bitte einen Namen für die Evaluation angeben.' });
   }
@@ -215,11 +221,14 @@ router.get('/api/qr', async (req, res) => {
 });
 
 // LLM proxy: inject the server-side system prompt for :promptKey (R3/R6).
+// This is the ONLY host action gated by HOST_KEY — the AI-assisted summaries.
 router.post('/api/llm/:promptKey', async (req, res) => {
-  const { input, hostKey, system } = req.body || {};
-  if (!hostKeyOk(hostKey)) {
-    return res.status(403).json({ error: 'Ungültiger oder fehlender Zugangsschlüssel.' });
+  // Require the bearer token on every LLM-related call.
+  if (!hostKeyOk(req)) {
+    res.set('WWW-Authenticate', 'Bearer realm="evaltool-ai"');
+    return res.status(401).json({ error: 'Ungültiger oder fehlender Zugangsschlüssel.' });
   }
+  const { input, system } = req.body || {};
   const prompt = PROMPTS.get(req.params.promptKey);
   if (!prompt) {
     return res.status(404).json({ error: 'Unbekannter Prompt.' });
@@ -283,7 +292,7 @@ io.on('connection', (socket) => {
 
   // Student participation is intentionally UNAUTHENTICATED — the poll page
   // (/eval/:sessionId) must never be gated by HOST_KEY. Anyone with the link can
-  // answer anonymously; HOST_KEY only guards host actions (create poll, LLM,
+  // answer anonymously; HOST_KEY only guards the AI summaries (the LLM proxy and
   // verify-key). Do NOT add a hostKeyOk() check to student-join/submit-response.
   socket.on('student-join', ({ sessionId } = {}) => {
     const s = sessions.get(sessionId);

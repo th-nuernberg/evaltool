@@ -13,7 +13,11 @@
 
   const HOSTKEY_LS = 'evaltool:hostkey';
   let meta = null;
+  // The instance key unlocks the AI summaries only. It is sent as a bearer token
+  // (Authorization: Bearer <key>) on LLM-related calls and kept in localStorage.
   let hostKey = localStorage.getItem(HOSTKEY_LS) || '';
+  let hostKeyVerified = false; // confirmed valid against the server this session
+  let keyResolver = null;      // resolves the pending key-modal promise, if any
   let current = null; // active session object (mirrors localStorage)
   let socket = null;
 
@@ -78,14 +82,9 @@
     sel.addEventListener('change', updateDesc);
     updateDesc();
 
-    if (meta.hostKeyRequired) {
-      // Ask for the key up front; auto-unlock if a previously stored key is still valid.
-      showHostkeyGate();
-      if (hostKey && (await verifyKey(hostKey))) unlockSetup();
-      else hostKey = '';
-    } else {
-      unlockSetup();
-    }
+    // The dashboard (setup → collect → analyze → report) is open to everyone.
+    // The instance key is requested lazily, only when an AI summary is generated
+    // (see ensureLLMKey). A stored key is verified silently on entering analysis.
     if (!meta.llmConfigured) show($('llm-banner'));
 
     connectSocket();
@@ -120,28 +119,47 @@
     }
   }
 
-  // ── Host-key gate: ask for & validate the key before the dashboard is usable ─
+  // ── Instance key: unlocks the AI summaries only ───────────────────────────────
+  // Sent as `Authorization: Bearer <key>`. Validated with /api/verify-key (no
+  // side effects). Required only on LLM-related calls, never for the dashboard.
   async function verifyKey(key) {
+    if (!key) return false;
     try {
       const res = await fetch(BASE + '/api/verify-key', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ hostKey: key }),
+        headers: { Authorization: `Bearer ${key}` },
       });
       return res.ok && Boolean((await res.json()).valid);
     } catch (_) { return false; }
   }
-  function unlockSetup() {
-    hide($('hostkey-gate'));
-    show($('setup-content'));
+
+  // True when AI calls may proceed without asking: an open instance, or a key we
+  // have already confirmed valid this session.
+  function llmUnlocked() { return !meta.hostKeyRequired || hostKeyVerified; }
+
+  // Resolve true once a valid key is available (asking the user if needed), or
+  // false if the user dismisses the prompt. Tries a stored key silently first.
+  async function ensureLLMKey() {
+    if (!meta.hostKeyRequired) return true;
+    if (hostKeyVerified) return true;
+    if (hostKey && (await verifyKey(hostKey))) { hostKeyVerified = true; return true; }
+    return await promptForKey();
   }
-  function showHostkeyGate(msg) {
-    hide($('setup-content'));
-    show($('hostkey-gate'));
-    if (msg) { $('hostkey-error').textContent = msg; show($('hostkey-error')); }
-    else hide($('hostkey-error'));
-    $('f-hostkey').value = '';
-    $('f-hostkey').focus();
+
+  function promptForKey() {
+    return new Promise((resolve) => {
+      if (keyResolver) { resolve(false); return; } // a prompt is already open
+      keyResolver = resolve;
+      hide($('hostkey-error'));
+      $('f-hostkey').value = '';
+      show($('hostkey-modal'));
+      $('f-hostkey').focus();
+    });
+  }
+  function closeKeyModal(result) {
+    hide($('hostkey-modal'));
+    const r = keyResolver; keyResolver = null;
+    if (r) r(result);
   }
   async function submitHostKey() {
     const key = $('f-hostkey').value.trim();
@@ -151,8 +169,9 @@
     $('unlock-btn').disabled = false;
     if (ok) {
       hostKey = key;
+      hostKeyVerified = true;
       localStorage.setItem(HOSTKEY_LS, key);
-      unlockSetup();
+      closeKeyModal(true);
     } else {
       $('hostkey-error').textContent = 'Zugangsschlüssel ungültig.';
       show($('hostkey-error'));
@@ -160,8 +179,13 @@
     }
   }
   $('unlock-btn').addEventListener('click', submitHostKey);
+  $('unlock-cancel').addEventListener('click', () => closeKeyModal(false));
+  $('hostkey-modal').addEventListener('click', (e) => {
+    if (e.target === $('hostkey-modal')) closeKeyModal(false); // click the backdrop
+  });
   $('f-hostkey').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') { e.preventDefault(); submitHostKey(); }
+    else if (e.key === 'Escape') { e.preventDefault(); closeKeyModal(false); }
   });
 
   // ── Setup: create a session ─────────────────────────────────────────────────
@@ -178,16 +202,10 @@
       const res = await fetch(BASE + '/api/session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title, term, questionSetId, hostKey }),
+        body: JSON.stringify({ title, term, questionSetId }),
       });
       const data = await res.json();
       if (!res.ok) {
-        // 403 = key required or no longer valid → re-ask via the gate.
-        if (res.status === 403) {
-          hostKey = '';
-          localStorage.removeItem(HOSTKEY_LS);
-          return showHostkeyGate('Zugangsschlüssel ungültig oder erforderlich. Bitte erneut eingeben.');
-        }
         return setupError(data.error || 'Anlegen fehlgeschlagen.');
       }
 
@@ -249,13 +267,18 @@
   });
 
   // ── Analyze ─────────────────────────────────────────────────────────────────
-  function showAnalyze() {
+  async function showAnalyze() {
     $('a-title').textContent = current.title;
     $('a-meta').textContent =
       `${current.term} · Befragung vom ${window.Report.formatDate(current.closedAt || current.createdAt)}` +
       (current.questionSetTitle ? ` · Fragebogen: ${current.questionSetTitle}` : '');
     updateCount();
     renderLikertCharts();
+    // Silently confirm a stored key so returning users get auto-summaries without
+    // a prompt; with no key (or a stale one) the summary blocks render locked.
+    if (meta.hostKeyRequired && hostKey && !hostKeyVerified) {
+      hostKeyVerified = await verifyKey(hostKey);
+    }
     renderFreeformSection();
     renderTapSections();
     $('out-conclusions').innerHTML = '';
@@ -289,12 +312,20 @@
   }
   async function callLLM(promptKey, input, system) {
     try {
+      const headers = { 'Content-Type': 'application/json' };
+      if (hostKey) headers.Authorization = `Bearer ${hostKey}`;
       const res = await fetch(`${BASE}/api/llm/${promptKey}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ input, hostKey, system }),
+        headers,
+        body: JSON.stringify({ input, system }),
       });
-      if (res.status === 403) return { available: false, message: 'Zugangsschlüssel ungültig oder fehlend – KI-Funktionen gesperrt.' };
+      if (res.status === 401) {
+        // Key missing or stale (e.g. HOST_KEY changed server-side) → force a
+        // fresh prompt on the next attempt.
+        meta.hostKeyRequired = true;
+        hostKeyVerified = false;
+        return { available: false, message: 'Zugangsschlüssel ungültig oder fehlend – KI-Funktionen gesperrt.' };
+      }
       if (!res.ok) return { available: false, message: 'LLM not available at present' };
       return await res.json();
     } catch (_) {
@@ -415,11 +446,16 @@
     block.appendChild(result);
     container.appendChild(block);
 
+    function lockedNote() {
+      result.innerHTML = '<p class="muted small">KI-Zusammenfassung durch den Zugangsschlüssel geschützt. ' +
+        'Mit „Zusammenfassung neu erzeugen“ geben Sie ihn ein und starten die Auswertung.</p>';
+    }
     async function run() {
       if (!responses.length) {
         result.innerHTML = '<p class="muted small">Keine Antworten zu dieser Frage.</p>';
         return;
       }
+      if (!(await ensureLLMKey())) { lockedNote(); return; } // user dismissed the prompt
       btn.disabled = true;
       loadingNote(result);
       const res = await callLLM(promptKey, llmInput, promptTa.value.trim());
@@ -430,13 +466,17 @@
     }
     btn.addEventListener('click', run);
 
-    // Restore a cached run, otherwise auto-trigger.
+    // Restore a cached run; otherwise auto-trigger — but only when AI is already
+    // unlocked. When a key is still required, show a locked note and wait for a
+    // click, so merely entering the analysis view never triggers a prompt.
     if (cache && cache.result) {
       renderLLM(result, cache.result);
-    } else if (responses.length) {
+    } else if (!responses.length) {
+      result.innerHTML = '<p class="muted small">Keine Antworten zu dieser Frage.</p>';
+    } else if (llmUnlocked()) {
       run();
     } else {
-      result.innerHTML = '<p class="muted small">Keine Antworten zu dieser Frage.</p>';
+      lockedNote();
     }
   }
 
@@ -473,6 +513,7 @@
 
   // Conclusions
   async function runConclusions() {
+    if (!(await ensureLLMKey())) return; // the AI drafts need the key
     const out = $('out-conclusions');
     const input = compileAllFeedback();
     const dims = window.Report.DIMENSIONS;
